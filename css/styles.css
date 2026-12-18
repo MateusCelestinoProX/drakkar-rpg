@@ -351,11 +351,12 @@ h1, h2, h3, .font-display {
 /* Visual Flow Steps */
 .flow-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
 .flow-box {
+  min-width: 0;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -471,11 +472,12 @@ h1, h2, h3, .font-display {
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .stat-mini {
+  min-width: 0;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -632,11 +634,12 @@ details.card .details-body {
 .stepper {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  max-width: 100%;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 4px;
+  padding: 3px;
 }
 
 .stepper button {
