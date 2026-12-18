@@ -59,59 +59,63 @@ export function renderLore() {
       "Da Primeira Aurora à nova geração de Draconianos"
     )}
 
-    <div class="card card-gold">
-      <div class="card-title">⏳ Linha do Tempo de Drakhar</div>
-      <div class="timeline">
-        ${w.timeline
-          .map(
-            (t) => `
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-era">${t.era}</div>
-            <div class="timeline-title">${t.title}</div>
-            <div class="muted">${t.desc}</div>
-          </div>
-        `
-          )
-          .join("")}
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">🔗 O Ciclo do Pacto (Como Funciona)</div>
-      <div class="flow-grid">
-        ${w.pactCycle
-          .map(
-            (c, i) => `
-          <div class="flow-box">
-            <div style="font-weight:700;color:#fff;font-size:13.5px;margin-bottom:4px">
-              <span class="flow-num">${i + 1}</span>${c.step.replace(/^\d+\.\s*/, "")}
+    <div class="bento-2">
+      <div class="card card-gold">
+        <div class="card-title">⏳ Linha do Tempo de Drakhar</div>
+        <div class="timeline">
+          ${w.timeline
+            .map(
+              (t) => `
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-era">${t.era}</div>
+              <div class="timeline-title">${t.title}</div>
+              <div class="muted">${t.desc}</div>
             </div>
-            <div class="muted" style="font-size:12.5px">${c.detail}</div>
-          </div>
-        `
-          )
-          .join("")}
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔗 O Ciclo do Pacto (Como Funciona)</div>
+        <div class="flow-grid">
+          ${w.pactCycle
+            .map(
+              (c, i) => `
+            <div class="flow-box">
+              <div style="font-weight:700;color:#fff;font-size:13.5px;margin-bottom:4px">
+                <span class="flow-num">${i + 1}</span>${c.step.replace(/^\d+\.\s*/, "")}
+              </div>
+              <div class="muted" style="font-size:12.5px">${c.detail}</div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">🥚 ${w.draconians.title}</div>
-      <p class="muted" style="margin:0 0 6px">Todo Draconiano nasce junto de seu dragão destinado, mesmo sem saber onde ele está:</p>
-      <div class="pill-list">
-        ${w.draconians.birthplaces.map((b) => `<span class="pill">${b}</span>`).join("")}
+    <div class="bento-2" style="margin-top:14px">
+      <div class="card">
+        <div class="card-title">🥚 ${w.draconians.title}</div>
+        <p class="muted" style="margin:0 0 6px">Todo Draconiano nasce junto de seu dragão destinado, mesmo sem saber onde ele está:</p>
+        <div class="pill-list">
+          ${w.draconians.birthplaces.map((b) => `<span class="pill">${b}</span>`).join("")}
+        </div>
+      </div>
+
+      <div class="card card-gold">
+        <div class="card-title">✨ O Que o Pacto Concede</div>
+        <p class="muted" style="margin:0 0 6px">${w.thePact.description}</p>
+        <div class="pill-list">
+          ${w.thePact.benefits.map((b) => `<span class="pill pill-gold">${b}</span>`).join("")}
+        </div>
       </div>
     </div>
 
-    <div class="card card-gold">
-      <div class="card-title">✨ O Que o Pacto Concede</div>
-      <p class="muted" style="margin:0 0 6px">${w.thePact.description}</p>
-      <div class="pill-list">
-        ${w.thePact.benefits.map((b) => `<span class="pill pill-gold">${b}</span>`).join("")}
-      </div>
-    </div>
-
-    <div class="card card-crimson">
+    <div class="card card-crimson" style="margin-top:14px">
       <div class="card-title">💔 ${w.thePact.scarTitle}</div>
       <p class="muted" style="color:#ffd1cc;margin:0">${w.thePact.scarText}</p>
     </div>
@@ -127,6 +131,7 @@ export function renderReinos() {
       "Cada grande reino possui seus próprios Pactuados e cultura"
     )}
 
+    <div class="kingdoms-grid">
     ${DRAKHAR_DATA.world.kingdoms
       .map(
         (k) => `
@@ -156,6 +161,7 @@ export function renderReinos() {
     `
       )
       .join("")}
+    </div>
   `;
 }
 
@@ -260,65 +266,69 @@ export function renderSistema() {
       "Testes de risco, fluxo de rodada, armas, condições e evolução"
     )}
 
-    <div class="card card-gold">
-      <div class="card-title">🎲 Escala de Dificuldade (1D20 + Atributo)</div>
-      <div class="diff-bar">
-        ${sys.difficulties
-          .map(
-            (d) => `
-          <div class="diff-row">
-            <span>${d.label}</span>
-            <div class="diff-track">
-              <div class="diff-fill" style="width:${(d.value / 25) * 100}%;background:${d.color}"></div>
+    <div class="bento-2">
+      <div class="card card-gold">
+        <div class="card-title">🎲 Escala de Dificuldade (1D20 + Atributo)</div>
+        <div class="diff-bar">
+          ${sys.difficulties
+            .map(
+              (d) => `
+            <div class="diff-row">
+              <span>${d.label}</span>
+              <div class="diff-track">
+                <div class="diff-fill" style="width:${(d.value / 25) * 100}%;background:${d.color}"></div>
+              </div>
+              <strong style="text-align:right">${d.value}</strong>
             </div>
-            <strong style="text-align:right">${d.value}</strong>
-          </div>
-        `
-          )
-          .join("")}
+          `
+            )
+            .join("")}
+        </div>
+        <div class="pill-list" style="margin-top:12px">
+          <span class="pill pill-gold">🌟 ${sys.criticals.nat20}</span>
+          <span class="pill pill-crimson">💀 ${sys.criticals.nat1}</span>
+        </div>
       </div>
-      <div class="pill-list" style="margin-top:12px">
-        <span class="pill pill-gold">🌟 ${sys.criticals.nat20}</span>
-        <span class="pill pill-crimson">💀 ${sys.criticals.nat1}</span>
+
+      <div class="card">
+        <div class="card-title">⏱️ Fluxo da Rodada de Combate</div>
+        <div class="flow-grid">
+          ${sys.combatPhases
+            .map(
+              (p) => `
+            <div class="flow-box">
+              <div style="font-weight:700;color:#fff;font-size:13.5px"><span class="flow-num">${p.step}</span>${p.name}</div>
+              <div class="muted" style="font-size:12px;margin-top:3px">${p.detail}</div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">⏱️ Fluxo da Rodada de Combate</div>
-      <div class="flow-grid">
-        ${sys.combatPhases
-          .map(
-            (p) => `
-          <div class="flow-box">
-            <div style="font-weight:700;color:#fff;font-size:13.5px"><span class="flow-num">${p.step}</span>${p.name}</div>
-            <div class="muted" style="font-size:12px;margin-top:3px">${p.detail}</div>
-          </div>
-        `
-          )
-          .join("")}
+    <div class="bento-2" style="margin-top:14px">
+      <div class="card">
+        <div class="card-title">⚔️ Fórmulas de Ataque vs Defesa</div>
+        <table class="data-table">
+          <tbody>
+            ${sys.attackRules.map((r) => `<tr><td>${r.type}</td><td><strong style="color:var(--gold)">${r.formula}</strong></td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🗡️ Arsenal & Dano Base</div>
+        <table class="data-table">
+          <thead><tr><th>Arma</th><th>Dano</th></tr></thead>
+          <tbody>
+            ${sys.weapons.map((w) => `<tr><td>${w.icon} ${w.name}</td><td><strong>${w.damage}</strong></td></tr>`).join("")}
+          </tbody>
+        </table>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">⚔️ Fórmulas de Ataque vs Defesa</div>
-      <table class="data-table">
-        <tbody>
-          ${sys.attackRules.map((r) => `<tr><td>${r.type}</td><td><strong style="color:var(--gold)">${r.formula}</strong></td></tr>`).join("")}
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card">
-      <div class="card-title">🗡️ Arsenal & Dano Base</div>
-      <table class="data-table">
-        <thead><tr><th>Arma</th><th>Dano</th></tr></thead>
-        <tbody>
-          ${sys.weapons.map((w) => `<tr><td>${w.icon} ${w.name}</td><td><strong>${w.damage}</strong></td></tr>`).join("")}
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card card-crimson">
+    <div class="card card-crimson" style="margin-top:14px">
       <div class="card-title">⚠️ Condições de Combate</div>
       <div class="grid-2">
         ${sys.conditions

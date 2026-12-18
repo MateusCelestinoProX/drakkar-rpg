@@ -13,7 +13,7 @@
       "file_type": "code",
       "norm_label": "buildsearchindex()",
       "source_file": "js/app.js",
-      "source_location": "L338"
+      "source_location": "L400"
     },
     {
       "id": "js_app_renderchaptermenu",
@@ -26,6 +26,18 @@
       "norm_label": "renderchaptermenu()",
       "source_file": "js/app.js",
       "source_location": "L75"
+    },
+    {
+      "id": "js_app_rolldice",
+      "label": "rollDice()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "app.js",
+      "file_type": "code",
+      "norm_label": "rolldice()",
+      "source_file": "js/app.js",
+      "source_location": "L350"
     },
     {
       "id": "js_app_savesheet",
@@ -61,7 +73,7 @@
       "file_type": "code",
       "norm_label": "togglemodal()",
       "source_file": "js/app.js",
-      "source_location": "L268"
+      "source_location": "L297"
     },
     {
       "id": "js_app_updatemodui",
@@ -73,7 +85,7 @@
       "file_type": "code",
       "norm_label": "updatemodui()",
       "source_file": "js/app.js",
-      "source_location": "L288"
+      "source_location": "L330"
     },
     {
       "id": "js_app_navigateto",
@@ -96,6 +108,18 @@
       "community_name": "render",
       "file_type": "code",
       "norm_label": "render()",
+      "source_file": "js/app.js",
+      "source_location": "L108"
+    },
+    {
+      "id": "js_app_renderdesktopnav",
+      "label": "renderDesktopNav()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "render",
+      "file_type": "code",
+      "norm_label": "renderdesktopnav()",
       "source_file": "js/app.js",
       "source_location": "L92"
     },
@@ -121,7 +145,7 @@
       "file_type": "code",
       "norm_label": "renderaventura()",
       "source_file": "js/pages.js",
-      "source_location": "L442"
+      "source_location": "L452"
     },
     {
       "id": "js_pages_rendercover",
@@ -145,7 +169,7 @@
       "file_type": "code",
       "norm_label": "rendercriacao()",
       "source_file": "js/pages.js",
-      "source_location": "L162"
+      "source_location": "L168"
     },
     {
       "id": "js_pages_renderdragoes",
@@ -157,7 +181,7 @@
       "file_type": "code",
       "norm_label": "renderdragoes()",
       "source_file": "js/pages.js",
-      "source_location": "L353"
+      "source_location": "L363"
     },
     {
       "id": "js_pages_renderinicio",
@@ -193,7 +217,7 @@
       "file_type": "code",
       "norm_label": "renderreinos()",
       "source_file": "js/pages.js",
-      "source_location": "L121"
+      "source_location": "L125"
     },
     {
       "id": "js_pages_rendersistema",
@@ -205,7 +229,7 @@
       "file_type": "code",
       "norm_label": "rendersistema()",
       "source_file": "js/pages.js",
-      "source_location": "L252"
+      "source_location": "L258"
     },
     {
       "id": "js_ficha_escapehtml",
@@ -285,7 +309,7 @@
       "file_type": "code",
       "norm_label": "search_index",
       "source_file": "js/app.js",
-      "source_location": "L367"
+      "source_location": "L429"
     },
     {
       "id": "js_app_state",
@@ -479,6 +503,18 @@
     },
     {
       "source": "js_app_render",
+      "target": "js_app_renderdesktopnav",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "js/app.js",
+      "source_location": "L120",
+      "weight": 1.0
+    },
+    {
+      "source": "js_app_render",
       "target": "js_app_renderpager",
       "relation": "calls",
       "_origin": "ast",
@@ -486,7 +522,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/app.js",
-      "source_location": "L97",
+      "source_location": "L121",
       "weight": 1.0
     },
     {
@@ -510,7 +546,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/pages.js",
-      "source_location": "L445",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -522,7 +558,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/pages.js",
-      "source_location": "L164",
+      "source_location": "L170",
       "weight": 1.0
     },
     {
@@ -534,7 +570,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/pages.js",
-      "source_location": "L356",
+      "source_location": "L366",
       "weight": 1.0
     },
     {
@@ -570,7 +606,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/pages.js",
-      "source_location": "L123",
+      "source_location": "L127",
       "weight": 1.0
     },
     {
@@ -582,7 +618,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/pages.js",
-      "source_location": "L256",
+      "source_location": "L262",
       "weight": 1.0
     },
     {
@@ -743,6 +779,17 @@
     },
     {
       "source": "js_app",
+      "target": "js_app_render",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/app.js",
+      "source_location": "L108",
+      "weight": 1.0
+    },
+    {
+      "source": "js_app",
       "target": "js_app_page_renderers",
       "relation": "contains",
       "_origin": "ast",
@@ -760,18 +807,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "js/app.js",
-      "source_location": "L268",
-      "weight": 1.0
-    },
-    {
-      "source": "js_app",
-      "target": "js_app_updatemodui",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "js/app.js",
-      "source_location": "L288",
+      "source_location": "L297",
       "weight": 1.0
     },
     {
@@ -798,24 +834,24 @@
     },
     {
       "source": "js_app",
-      "target": "js_app_buildsearchindex",
+      "target": "js_app_updatemodui",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "js/app.js",
-      "source_location": "L338",
+      "source_location": "L330",
       "weight": 1.0
     },
     {
       "source": "js_app",
-      "target": "js_app_search_index",
+      "target": "js_app_rolldice",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "js/app.js",
-      "source_location": "L367",
+      "source_location": "L350",
       "weight": 1.0
     },
     {
@@ -831,6 +867,17 @@
     },
     {
       "source": "js_app",
+      "target": "js_app_buildsearchindex",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/app.js",
+      "source_location": "L400",
+      "weight": 1.0
+    },
+    {
+      "source": "js_app",
       "target": "js_app_showtoast",
       "relation": "contains",
       "_origin": "ast",
@@ -838,6 +885,17 @@
       "confidence_score": 1.0,
       "source_file": "js/app.js",
       "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "js_app",
+      "target": "js_app_search_index",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/app.js",
+      "source_location": "L429",
       "weight": 1.0
     },
     {
@@ -875,7 +933,7 @@
     },
     {
       "source": "js_app",
-      "target": "js_app_render",
+      "target": "js_app_renderdesktopnav",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -958,7 +1016,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "js/pages.js",
-      "source_location": "L121",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -969,7 +1027,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "js/pages.js",
-      "source_location": "L162",
+      "source_location": "L168",
       "weight": 1.0
     },
     {
@@ -991,7 +1049,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "js/pages.js",
-      "source_location": "L252",
+      "source_location": "L258",
       "weight": 1.0
     },
     {
@@ -1013,7 +1071,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "js/pages.js",
-      "source_location": "L353",
+      "source_location": "L363",
       "weight": 1.0
     },
     {
@@ -1024,7 +1082,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "js/pages.js",
-      "source_location": "L442",
+      "source_location": "L452",
       "weight": 1.0
     },
     {
@@ -1211,5 +1269,6 @@
       "weight": 1.0
     }
   ],
-  "hyperedges": []
+  "hyperedges": [],
+  "built_at_commit": "fc0bd27e4a74b8752d58f1ef46bd066f636cb958"
 }

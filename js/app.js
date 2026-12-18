@@ -89,11 +89,35 @@ function renderChapterMenu() {
     .join("");
 }
 
+function renderDesktopNav() {
+  const nav = document.getElementById("desktop-nav");
+  if (!nav) return;
+  nav.innerHTML = DRAKHAR_DATA.pages
+    .map(
+      (p, i) => `
+    <button class="desktop-nav-item ${p.id === state.page ? "active" : ""}" data-goto="${p.id}" ${p.id === state.page ? 'aria-current="page"' : ""}>
+      <span>${p.icon}</span>
+      <span>${p.title}</span>
+      <span class="desktop-nav-num">${i + 1}</span>
+    </button>
+  `
+    )
+    .join("");
+}
+
 function render() {
   const container = document.getElementById("app-content");
-  const currentMeta = DRAKHAR_DATA.pages.find((p) => p.id === state.page);
+  const pages = DRAKHAR_DATA.pages;
+  const idx = pages.findIndex((p) => p.id === state.page);
+  const currentMeta = pages[idx];
   document.getElementById("topbar-page-label").textContent = currentMeta?.title || "Guia de Bolso";
 
+  const bc = document.getElementById("desktop-breadcrumb");
+  if (bc && currentMeta) {
+    bc.innerHTML = `<span>Drakhar</span> <span>›</span> <strong>${currentMeta.icon} ${currentMeta.title}</strong> <span>(${idx + 1}/${pages.length})</span>`;
+  }
+
+  renderDesktopNav();
   container.innerHTML = PAGE_RENDERERS[state.page]() + renderPager();
 
   document.querySelectorAll(".nav-item").forEach((btn) => {
@@ -122,6 +146,11 @@ document.querySelector(".bottom-nav").addEventListener("click", (e) => {
 });
 
 document.getElementById("brand-home").addEventListener("click", () => navigateTo("inicio"));
+
+document.getElementById("desktop-nav")?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-goto]");
+  if (btn) navigateTo(btn.dataset.goto);
+});
 
 document.getElementById("btn-menu").addEventListener("click", () => {
   renderChapterMenu();
@@ -282,57 +311,90 @@ document.querySelectorAll("[data-close]").forEach((el) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     ["menu-modal", "dice-modal", "search-modal"].forEach((id) => toggleModal(id, false));
+    return;
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    toggleModal("search-modal", true);
+    setTimeout(() => document.getElementById("search-input").focus(), 50);
+    return;
+  }
+  const tag = document.activeElement?.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  const num = Number(e.key);
+  if (num >= 1 && num <= DRAKHAR_DATA.pages.length) {
+    navigateTo(DRAKHAR_DATA.pages[num - 1].id);
   }
 });
 
 function updateModUI() {
-  document.getElementById("mod-val").textContent =
-    state.diceMod >= 0 ? `+${state.diceMod}` : `${state.diceMod}`;
+  const val = state.diceMod >= 0 ? `+${state.diceMod}` : `${state.diceMod}`;
+  document.querySelectorAll(".mod-val-display").forEach((el) => {
+    el.textContent = val;
+  });
 }
 
-document.getElementById("mod-inc").addEventListener("click", () => {
-  state.diceMod = Math.min(20, state.diceMod + 1);
-  updateModUI();
+document.querySelectorAll(".mod-inc-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.diceMod = Math.min(20, state.diceMod + 1);
+    updateModUI();
+  });
 });
-document.getElementById("mod-dec").addEventListener("click", () => {
-  state.diceMod = Math.max(-10, state.diceMod - 1);
-  updateModUI();
+document.querySelectorAll(".mod-dec-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.diceMod = Math.max(-10, state.diceMod - 1);
+    updateModUI();
+  });
 });
 
-document.querySelector(".dice-grid").addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-die]");
-  if (!btn) return;
-  const [countStr, sidesStr] = btn.dataset.die.split("d");
+function rollDice(spec) {
+  const [countStr, sidesStr] = spec.split("d");
   const count = Number(countStr);
   const sides = Number(sidesStr);
   const rolls = Array.from({ length: count }, () => Math.floor(Math.random() * sides) + 1);
   const sum = rolls.reduce((a, b) => a + b, 0);
   const total = sum + state.diceMod;
 
-  const mainEl = document.getElementById("dice-result-main");
-  const detailEl = document.getElementById("dice-result-detail");
-  mainEl.className = "dice-result-main";
-
+  let critClass = "";
   let critNote = "";
   if (count === 1 && sides === 20) {
     if (rolls[0] === 20) {
-      mainEl.classList.add("crit");
+      critClass = "crit";
       critNote = " • SUCESSO CRÍTICO!";
     } else if (rolls[0] === 1) {
-      mainEl.classList.add("fumble");
+      critClass = "fumble";
       critNote = " • FALHA CRÍTICA!";
     }
   }
 
-  mainEl.textContent = total;
   const modStr = state.diceMod === 0 ? "" : state.diceMod > 0 ? ` + ${state.diceMod}` : ` - ${Math.abs(state.diceMod)}`;
-  detailEl.textContent = `${btn.dataset.die.toUpperCase()}: [${rolls.join(", ")}]${modStr}${critNote}`;
+  const detailText = `${spec.toUpperCase()}: [${rolls.join(", ")}]${modStr}${critNote}`;
 
-  state.diceHistory.unshift(`${btn.dataset.die.toUpperCase()}=${total}`);
+  ["dice-result-main", "dock-dice-main"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = `dice-result-main ${critClass}`.trim();
+    el.textContent = total;
+  });
+
+  ["dice-result-detail", "dock-dice-detail"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = detailText;
+  });
+
+  state.diceHistory.unshift(`${spec.toUpperCase()}=${total}`);
   state.diceHistory = state.diceHistory.slice(0, 6);
-  document.getElementById("dice-history").innerHTML = state.diceHistory
-    .map((h) => `<span class="pill">${h}</span>`)
-    .join("");
+  const histHtml = state.diceHistory.map((h) => `<span class="pill">${h}</span>`).join("");
+  document.getElementById("dice-history").innerHTML = histHtml;
+  const dockHist = document.querySelector(".dock-dice-history");
+  if (dockHist) dockHist.innerHTML = histHtml;
+}
+
+document.querySelectorAll(".dice-grid").forEach((grid) => {
+  grid.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-die]");
+    if (btn) rollDice(btn.dataset.die);
+  });
 });
 
 function buildSearchIndex() {
