@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "js/data.js": {
-    "mtime": 1797600153.235634,
-    "seen": 1797600234.408865,
-    "ast_hash": "f384dca1a02d5a826df7967cb7efac1f",
+    "mtime": 1797601205.278806,
+    "seen": 1797601217.862559,
+    "ast_hash": "342e5fdf5169b0d168875d249ecffd2d",
     "semantic_hash": ""
   },
   "index.html": {
@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "js/pages.js": {
-    "mtime": 1797600227.9309027,
-    "seen": 1797600234.408868,
-    "ast_hash": "73a2a2e85912e09d089d65774d10b413",
+    "mtime": 1797601205.2944043,
+    "seen": 1797601217.862562,
+    "ast_hash": "db14084a5007ed35889cddd5dc9cdfed",
     "semantic_hash": ""
   },
   "assets/acampamento-ventos.jpg": {
@@ -69,6 +69,24 @@
     "mtime": 1797600689.6917765,
     "seen": 1797600711.7251232,
     "ast_hash": "2cac038ac32d7fbdddc72275f882deac",
+    "semantic_hash": ""
+  },
+  "assets/criacao-heroi.jpg": {
+    "mtime": 1797601185.4464633,
+    "seen": 1797601217.862566,
+    "ast_hash": "b89ec7f9da2dbe352a6d7987cd120e6a",
+    "semantic_hash": ""
+  },
+  "assets/dragoes-elementos.jpg": {
+    "mtime": 1797601205.254613,
+    "seen": 1797601217.862567,
+    "ast_hash": "3e39ecb8778f263586e43165ce464fb3",
+    "semantic_hash": ""
+  },
+  "assets/sistema-combate.jpg": {
+    "mtime": 1797601185.4438612,
+    "seen": 1797601217.8625731,
+    "ast_hash": "195e0ba8d84bb660d413dc89314f9540",
     "semantic_hash": ""
   }
 }

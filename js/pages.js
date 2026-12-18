@@ -162,7 +162,7 @@ export function renderReinos() {
 export function renderCriacao() {
   return `
     ${renderCover(
-      "assets/pacto-almas.jpg",
+      "assets/criacao-heroi.jpg",
       "Parte II — Capítulos 6 a 10",
       "Criação de Draconiano",
       "Passo a passo visual para montar seu herói e entrar em campanha"
@@ -254,7 +254,7 @@ export function renderSistema() {
   const ex = sys.techniqueExample;
   return `
     ${renderCover(
-      "assets/hero-drakhar.jpg",
+      "assets/sistema-combate.jpg",
       "Parte III — Capítulos 13 a 18",
       "Sistema D20 & Combate",
       "Testes de risco, fluxo de rodada, armas, condições e evolução"
@@ -354,7 +354,7 @@ export function renderDragoes() {
   const d = DRAKHAR_DATA.dragons;
   return `
     ${renderCover(
-      "assets/pacto-almas.jpg",
+      "assets/dragoes-elementos.jpg",
       "Parte IV — Capítulos 11, 12 e 19–22",
       "Dragões, Elementos & Sincronia",
       "Os 10 tipos de dragão, fusões elementais, estágios e Técnicas de Pacto"
