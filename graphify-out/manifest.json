@@ -1,0 +1,74 @@
+{
+  "js/app.js": {
+    "mtime": 1797600689.7274206,
+    "seen": 1797600711.7251148,
+    "ast_hash": "54a1201130e3155e35393121adbe5bba",
+    "semantic_hash": ""
+  },
+  "js/data.js": {
+    "mtime": 1797600153.235634,
+    "seen": 1797600234.408865,
+    "ast_hash": "f384dca1a02d5a826df7967cb7efac1f",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1797600689.7028031,
+    "seen": 1797600711.7251241,
+    "ast_hash": "21a594ab58a03a512201dfa645751213",
+    "semantic_hash": ""
+  },
+  "js/ficha.js": {
+    "mtime": 1797600227.9422643,
+    "seen": 1797600234.4088671,
+    "ast_hash": "2569be78e42c1aa6229fe5ca01d0e253",
+    "semantic_hash": ""
+  },
+  "js/pages.js": {
+    "mtime": 1797600227.9309027,
+    "seen": 1797600234.408868,
+    "ast_hash": "73a2a2e85912e09d089d65774d10b413",
+    "semantic_hash": ""
+  },
+  "assets/acampamento-ventos.jpg": {
+    "mtime": 1797600188.8771775,
+    "seen": 1797600234.408869,
+    "ast_hash": "e9afb4ac4b5de1218e6b7811289a1216",
+    "semantic_hash": ""
+  },
+  "assets/hero-drakhar.jpg": {
+    "mtime": 1797561448.2770104,
+    "seen": 1797600234.40887,
+    "ast_hash": "79d2737f86042f13512cc463906a07b6",
+    "semantic_hash": ""
+  },
+  "assets/pacto-almas.jpg": {
+    "mtime": 1797561448.279529,
+    "seen": 1797600234.408871,
+    "ast_hash": "7462b7dc2732d77959366e726ad2440d",
+    "semantic_hash": ""
+  },
+  "assets/reino-foug.jpg": {
+    "mtime": 1797600188.8733172,
+    "seen": 1797600234.408872,
+    "ast_hash": "ec8acfb9bbc753f840cfeff6a0738422",
+    "semantic_hash": ""
+  },
+  "assets/reino-trista.jpg": {
+    "mtime": 1797600188.8753495,
+    "seen": 1797600234.408872,
+    "ast_hash": "eb752fca2ad81ef80e08eaadf9c3eb95",
+    "semantic_hash": ""
+  },
+  "assets/reino-zek.jpg": {
+    "mtime": 1797561448.282678,
+    "seen": 1797600234.4088728,
+    "ast_hash": "fc1381fc2ee4f87b9e9dd292064758fb",
+    "semantic_hash": ""
+  },
+  "manifest.json": {
+    "mtime": 1797600689.6917765,
+    "seen": 1797600711.7251232,
+    "ast_hash": "2cac038ac32d7fbdddc72275f882deac",
+    "semantic_hash": ""
+  }
+}

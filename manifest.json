@@ -1,0 +1,16 @@
+{
+  "name": "DRAKHAR — Guia de Bolso RPG",
+  "short_name": "DRAKHAR",
+  "description": "Guia de bolso ilustrado de Drakhar: Os Herdeiros do Pacto",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": [
+    {
+      "src": "assets/hero-drakhar.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    }
+  ]
+}
